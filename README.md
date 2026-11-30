@@ -816,6 +816,10 @@ k6 run benchmarks/issues.js
 
 ## Docker Deployment
 
+### Render Keep-Alive Ping
+
+The GitHub Actions workflow in `.github/workflows/render-ping.yml` pings the API health endpoint every 10 minutes. Its `RENDER_URL` environment variable is set to the Render service URL; update it if the service URL changes. The workflow can also be run manually with `workflow_dispatch`.
+
 ### Multi-Container Stack (`docker-compose.yml`)
 
 The root `docker-compose.yml` orchestrates the complete backend infrastructure:

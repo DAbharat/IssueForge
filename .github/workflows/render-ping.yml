@@ -1,0 +1,17 @@
+name: Keep Render instance awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      RENDER_URL: https://issueforge-1az5.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Render health endpoint
+        run: bash .github/scripts/ping-render.sh
